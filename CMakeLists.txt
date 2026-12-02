@@ -7,19 +7,12 @@ endif()
 set(sdkVersion 2.0.0)
 set(toolchainVersion 13_2_Rel1)
 set(picotoolVersion 2.0.0)
-if(EXISTS ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-    include(${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-elseif(DEFINED ENV{PICO_SDK_PATH})
-    set(PICO_SDK_PATH $ENV{PICO_SDK_PATH})
-else()
-    set(PICO_SDK_PATH lib/pico-sdk)
-endif()
 
-if(DEFINED ENV{FREERTOS_PATH})
-    set(FREERTOS_PATH $ENV{FREERTOS_PATH})
-else()
-    set(FREERTOS_PATH lib/freertos)
-endif()
+set(PICO_SDK_PATH lib/pico-sdk)
+
+
+set(FREERTOS_PATH lib/freertos)
+
 message("FreeRTOS path: ${FREERTOS_PATH}")
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
