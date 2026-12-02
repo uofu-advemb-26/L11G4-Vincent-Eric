@@ -1,6 +1,6 @@
-picotool reboot -u -f
-printf "%s " "Pico should be rebooted now to BOOTSEL mode. Enter the name of the program to flash to continue."
+printf "%s " "Pico rebooting to BOOTSEL mode. Enter the name of the program to flash to continue."
 read ans
+picotool reboot -u -f
 cmake -B build -G Ninja
 cmake --build build --target "${ans}"
 printf "%s " "Press any key to reboot into Application mode."
